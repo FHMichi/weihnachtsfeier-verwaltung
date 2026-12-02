@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as XLSX from 'xlsx';
+import {readImport,parseDate} from './import';
+import {affiliationCode,olderThan4} from './model';
+const headers=['ID','Startzeit','Fertigstellungszeit','E-Mail','Name','Zeitpunkt der letzten Änderung','Ihr Vor- und Nachname','Art der Zugehörigkeit','Studiengang (inkl. Jahrgang)','Essenspräferenz','E-Mail2'];
+test('Date conversion and four-day boundary',()=>{assert.equal(parseDate('11.24.26 9:27:54'),'2026-11-24');assert.equal(parseDate('24.11.2026'),'2026-11-24');assert.equal(olderThan4('2026-11-26','2026-11-30'),false);assert.equal(olderThan4('2026-11-25','2026-11-30'),true);});
+test('Affiliation is independent of selection order',()=>{assert.equal(affiliationCode('Mitglied Club PTO oder Verein LEB/LEM;Student:innen;'),1);assert.equal(affiliationCode('Bedienstete;Absolvent:innen;'),7);assert.equal(affiliationCode('Andere'),null);});
+test('Excel import maps columns and does not include payment fields',()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([headers,[75,'','11.30.26 12:00:00','anonymous','','','Testperson','Student:innen;','PTO25','Alles','test@example.org']]),'Sheet1');const bytes=XLSX.write(wb,{type:'array',bookType:'xlsx'});const p=readImport(bytes);assert.deepEqual(p.errors,[]);assert.equal(p.rows.length,1);assert.equal(p.rows[0].id,75);assert.equal(p.rows[0].completed_on,'2026-11-30');assert.equal(p.rows[0].email,'test@example.org');assert.equal('paid' in p.rows[0],false);});
+if(process.env.TEST_XLSX)test('Original Forms export contains 74 valid rows',()=>{const p=readImport(readFileSync(process.env.TEST_XLSX!));assert.deepEqual(p.errors,[]);assert.equal(p.rows.length,74);assert.equal(p.unknown,0);});
