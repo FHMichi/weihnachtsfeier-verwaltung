@@ -53,3 +53,27 @@
 .audit-table th{padding:9px!important;white-space:nowrap}.audit-table td{padding:9px!important;max-width:260px;overflow-wrap:anywhere;vertical-align:top}
 .audit-time{white-space:nowrap;font-variant-numeric:tabular-nums}.audit-table small{display:block;margin-top:3px}.audit-before{color:#99534d}.audit-after{color:#22634d}.audit-table summary{cursor:pointer}.audit-details{margin:8px 0;font-size:11px;color:#31483c}.audit-details dt{font-weight:700}.audit-details dd{margin:0 0 5px}.audit-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.audit-modal .notice{margin:0}
 @media(max-width:600px){.modal.audit-modal{padding:10px;gap:8px}.dashboard-shell .top-actions{gap:4px}.dashboard-shell .top-actions button{font-size:10px;padding:5px}.audit-filters label{min-width:100px}}
+
+/* Sollbeträge: bestehendes One-Pager-Layout bleibt unverändert. */
+.dashboard-shell .stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dashboard-shell .table-wrap input.amount::placeholder{color:#8a958e;opacity:1}
+.dashboard-shell .table-wrap input.amount:disabled::placeholder{color:#6b756d;opacity:1}
+.dashboard-shell .table-wrap input.amount.fee-mismatch{color:#b24b44;font-weight:650}
+.dashboard-shell .table-wrap input.amount.fee-mismatch:disabled{color:#b24b44}
+.fee-legend .fee-description{flex:1;min-width:0;overflow-wrap:anywhere}
+.fee-readonly{min-width:92px;text-align:right;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fee-editor{flex:0 0 124px;min-width:0}
+.modal .fee-editor form{display:flex;gap:4px;align-items:center}
+.modal .fee-editor input{height:30px;text-align:right;padding:4px 6px;font-variant-numeric:tabular-nums}
+.dashboard-shell .fee-editor .outline{padding:5px 7px}
+.fee-error{display:block;color:#9c3932;overflow-wrap:anywhere}
+.fee-hint{font-size:11px}
+@media(max-width:850px){.dashboard-shell .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-shell .stat:nth-child(5) small{display:block}}
+@media(max-width:600px){.fee-legend>div{gap:6px;padding:6px 0}.fee-editor{flex-basis:102px}.fee-readonly{min-width:68px}}
+
+.dashboard-shell .table-wrap input.amount:disabled{opacity:1}
+
+/* PTO25: Sonderbeträge separat von der unveränderten Kürzel-Legende. */
+.fee-exceptions{border:1px solid var(--border);background:#f7faf7;border-radius:8px;padding:10px;display:grid;gap:6px}
+.fee-exceptions h3{margin:0;font-size:13px;color:var(--green)}
+.fee-exceptions .fee-hint{margin:0}
