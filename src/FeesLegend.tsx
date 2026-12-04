@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {client} from './client';
 import {affiliations,money} from './model';
-import {feeFor,parseFee,FEE_KEYS,PTO25_MEMBER_FEE,PTO25_STUDENT_FEE,type FeeMap} from './fees';
+import {feeFor,parseFee,FEE_KEYS,PTO25_MEMBER_FEE,PTO25_STUDENT_FEE,LEB25_MEMBER_FEE,LEB25_STUDENT_FEE,type FeeMap} from './fees';
 
 const table='registration_fee_schedule';
 const errorText=(e:unknown)=>e&&typeof e==='object'&&'message' in e?String(e.message):String(e);
@@ -65,7 +65,15 @@ export function FeesLegend({controller,isAdmin}:{controller:FeeController;isAdmi
       </div>
       <p className="muted fee-hint">Für PTO25 mit Kürzel 1 oder 4 gilt ausschließlich der jeweilige Sonderbetrag. Ist er leer, fehlt der Sollbetrag. Alle anderen Zugehörigkeiten verwenden die normalen Beträge.</p>
     </section>
-    <p className="muted fee-hint">Änderungen gelten für alle Anmeldungen dieser Kategorie. Bereits eingetragene Zahlungen bleiben unverändert.</p>
+    <section className="fee-exceptions" aria-label="Sonderbeträge LEB25">
+      <h3>Sonderbeträge · LEB25</h3>
+      <div className="legend-list fee-legend">
+        <div><span className="code">1</span><span className="fee-description">LEB25 · {affiliations[0].join(' · ')}</span>{renderFee(LEB25_MEMBER_FEE,'LEB25, Kürzel 1')}</div>
+        <div><span className="code">4</span><span className="fee-description">LEB25 · {affiliations[3].join(' · ')}</span>{renderFee(LEB25_STUDENT_FEE,'LEB25, Kürzel 4')}</div>
+      </div>
+      <p className="muted fee-hint">Für LEB25 mit Kürzel 1 oder 4 gilt ausschließlich der jeweilige Sonderbetrag. Ist er leer, fehlt der Sollbetrag. Alle anderen Zugehörigkeiten verwenden die normalen Beträge.</p>
+    </section>
+    <p className="muted fee-hint">Die Sollsumme oben berücksichtigt nur Anmeldungen mit gesetztem Bezahlt-Haken. Bereits eingetragene Zahlungen bleiben unverändert.</p>
   </>;
 }
 function FeeEditor({code,label,value,save}:{code:number;label:string;value:number|null;save:FeeController['save']}){
